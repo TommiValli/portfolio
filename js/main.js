@@ -1,0 +1,100 @@
+// Tomas Kristjansson — portfolio
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wide = window.matchMedia("(min-width: 761px)");
+const body = document.body;
+
+// ---------- Page colour flood ----------
+// Anything with --brand (a project strip, the "next project" strip) floods the
+// page with that colour while it is hovered or focused.
+function flood(el) {
+  const s = getComputedStyle(el);
+  const brand = s.getPropertyValue("--brand").trim();
+  const ink = s.getPropertyValue("--brand-ink").trim();
+  if (!brand) return;
+  body.style.setProperty("--bg", brand);
+  body.style.setProperty("--fg", ink);
+}
+function unflood() {
+  body.style.removeProperty("--bg");
+  body.style.removeProperty("--fg");
+}
+
+// ---------- The fan deck ----------
+const deck = document.querySelector(".deck");
+if (deck) {
+  const strips = [...deck.querySelectorAll(".strip")];
+  const n = strips.length;
+  const MAX_SPREAD = 104; // widest opening of the fan, in degrees
+  const PUSH = 6;         // how far neighbours move aside when a strip is pulled
+  let base = [];
+
+  // Open the fan as wide as the window allows, so every strip's outer end
+  // (where its name sits) stays clear of its neighbours and inside the screen.
+  const measure = () => {
+    const s = strips[0];
+    const w = s.offsetWidth, h = s.offsetHeight;
+    const r = h - w / 2;                                   // rivet to outer end
+    const room = deck.clientWidth / 2 - w * 0.75 - 16;     // horizontal space each side
+    const half = Math.min(MAX_SPREAD / 2, (Math.asin(Math.min(1, room / r)) * 180) / Math.PI);
+    base = strips.map((_, i) => (n === 1 ? 0 : -half + (2 * half * i) / (n - 1)));
+  };
+
+  const layout = (active = -1) => {
+    strips.forEach((s, i) => {
+      let a = base[i];
+      if (active > -1 && i !== active) a += i < active ? -PUSH : PUSH;
+      s.style.setProperty("--a", a.toFixed(2) + "deg");
+      s.style.setProperty("--lift", i === active ? "-36px" : "0px");
+      // cover strips lie under the project strips so they never hide a project
+      s.style.setProperty("--z", i === active ? n + 1 : s.classList.contains("cover") ? 0 : i + 1);
+    });
+  };
+
+  measure();
+  window.addEventListener("resize", () => { if (wide.matches) { measure(); layout(); } });
+
+  // Open the fan once on load, from a closed deck.
+  if (!calm && wide.matches) {
+    strips.forEach((s) => { s.style.transition = "none"; s.style.setProperty("--a", "0deg"); });
+    deck.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      strips.forEach((s, i) => {
+        s.style.transition = "";
+        s.style.transitionDelay = `${i * 45}ms`;
+      });
+      layout();
+      setTimeout(() => strips.forEach((s) => (s.style.transitionDelay = "")), 1000);
+    });
+  } else {
+    layout();
+  }
+
+  strips.forEach((s, i) => {
+    const link = s.querySelector("a");
+    const on = () => {
+      if (wide.matches) layout(i);
+      if (!s.classList.contains("cover")) flood(s);
+    };
+    const off = () => { if (wide.matches) layout(); unflood(); };
+    link.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") on(); });
+    link.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") off(); });
+    link.addEventListener("focus", on);
+    link.addEventListener("blur", off);
+  });
+}
+
+// ---------- "Next project" strip on case pages ----------
+document.querySelectorAll(".next").forEach((el) => {
+  el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") flood(el); });
+  el.addEventListener("pointerleave", unflood);
+  el.addEventListener("focus", () => flood(el));
+  el.addEventListener("blur", unflood);
+});
+
+// Reset the flood when coming back with the browser's back button.
+window.addEventListener("pageshow", unflood);
+
+// Keep the year in the footer current.
+document.querySelectorAll("[data-year]").forEach((el) => {
+  el.textContent = new Date().getFullYear();
+});

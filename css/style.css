@@ -1,0 +1,386 @@
+/* ==========================================================================
+   Tomas Kristjansson — portfolio
+   The site is a printer's colour fan deck: every identity is one swatch
+   strip on a single rivet. Change the tokens below to restyle everything.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/familjen-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/familjen-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --ground: #dfe2e5;     /* the table the deck lies on */
+  --stock: #fbfbf9;      /* coated white swatch stock */
+  --ink: #141414;        /* printed ink, cover strips */
+  --rivet: #b38b4d;      /* brass rivet */
+
+  --bg: var(--ground);   /* current page colour (floods on hover) */
+  --fg: var(--ink);
+
+  --font: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(18px, 2.6vw, 40px);
+  --gap: clamp(16px, 2vw, 28px);
+  --header-h: 64px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --step-2: clamp(1.9rem, 1.3rem + 2.4vw, 3.4rem);
+  --step-3: clamp(2.6rem, 1.4rem + 5vw, 6rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+
+body {
+  /* Defined here so they follow --fg when the page floods */
+  --muted: color-mix(in srgb, var(--fg) 64%, transparent);
+  --line: color-mix(in srgb, var(--fg) 22%, transparent);
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.45;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  transition: background-color .6s var(--ease-out), color .6s var(--ease-out);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+::selection { background: var(--ink); color: var(--stock); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: var(--pad); top: -100px; z-index: 100;
+  background: var(--ink); color: var(--stock); padding: 8px 12px;
+}
+.skip:focus { top: 10px; }
+
+.u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--line); transition: text-decoration-color .2s; }
+.u:hover { text-decoration-color: currentColor; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: relative; z-index: 20;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap);
+  padding: 0 var(--pad);
+  font-size: var(--step-0);
+}
+.site-header .name { font-weight: 700; letter-spacing: -.02em; }
+.site-header nav ul { display: flex; gap: clamp(16px, 2.4vw, 32px); }
+.site-header nav a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color .2s; }
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] { text-decoration-color: currentColor; }
+
+/* ==========================================================================
+   The deck (homepage first screen)
+   ========================================================================== */
+
+.deck {
+  --w: clamp(136px, 11.4vw, 180px);          /* strip width */
+  --h: min(calc(100svh - var(--header-h) - 48px), 700px, calc(var(--w) * 4)); /* strip height */
+  --pivot: calc(var(--w) / 2);                /* rivet sits this far above the strip's bottom */
+  position: relative;
+  height: calc(100svh - var(--header-h));
+  min-height: 520px;
+  overflow: hidden;
+}
+.deck ol { list-style: none; margin: 0; padding: 0; }
+
+.strip {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  bottom: 24px;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 50% calc(100% - var(--pivot));
+  transform: rotate(var(--a, 0deg)) translateY(var(--lift, 0px));
+  transition: transform .9s var(--ease-out);
+  z-index: var(--z, 1);
+}
+.strip a {
+  display: flex; flex-direction: column;
+  height: 100%;
+  background: var(--stock); color: var(--ink);
+  border-radius: 3px 3px calc(var(--w) / 2) calc(var(--w) / 2);
+  box-shadow: 0 1px 1px rgba(20,20,20,.08), 0 14px 32px -12px rgba(20,20,20,.35);
+  overflow: hidden;
+}
+.strip a:focus-visible { outline-offset: 3px; }
+
+.field {
+  position: relative;
+  flex: 1 1 auto;
+  background: var(--brand); color: var(--brand-ink);
+  display: grid; place-items: start center;
+  padding: calc(var(--w) * .1) 10px 10px;
+  align-content: start; gap: calc(var(--w) * .06);
+}
+/* the name and code sit at the outer end of the strip, where a fanned deck shows them */
+.strip:not(.cover) .label { order: -1; padding-bottom: 12px; }
+.mark { font-weight: 700; letter-spacing: -.04em; font-size: calc(var(--w) * .17); line-height: 1; }
+/* the identity's palette, like the tint ladder on a real swatch strip */
+.chips { display: flex; gap: 3px; }
+.chips i { width: calc(var(--w) * .1); aspect-ratio: 1; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-ink) 35%, transparent); }
+.field img { width: 100%; height: 100%; object-fit: cover; }
+
+.label {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px clamp(10px, calc(var(--w) * .075), 14px) 0;
+  font-size: min(13px, calc(var(--w) * .088));
+  line-height: 1.3;
+}
+.label .title { font-size: calc(var(--w) * .085 + 2px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.label .code { white-space: nowrap; margin-top: 6px; color: color-mix(in srgb, var(--ink) 68%, transparent); letter-spacing: .02em; }
+
+/* Cover strips: the black strips at each end of a real fan deck */
+.strip.cover a { background: var(--ink); color: var(--stock); }
+.strip.cover .field { flex: 0 0 auto; background: transparent; color: var(--stock); justify-items: start; padding: 18px 16px 4px; }
+.strip.cover .cover-title { font-size: calc(var(--w) * .13); font-weight: 700; letter-spacing: -.035em; line-height: .98; }
+.strip.cover .label .code { white-space: normal; color: color-mix(in srgb, var(--stock) 68%, transparent); }
+/* the back cover lies under the last project strip, so its text sits on its visible (right) side */
+.strip.cover:last-child .field { justify-items: end; text-align: right; }
+.strip.cover:last-child .label { align-items: flex-end; text-align: right; padding-right: 16px; }
+.status-dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #3ddc84; margin-right: .45em; vertical-align: .05em; }
+
+/* the rivet through every strip */
+.rivet {
+  position: absolute; z-index: 30;
+  left: 50%; bottom: calc(24px + var(--pivot));
+  width: 22px; height: 22px; margin: 0 0 -11px -11px;
+  border-radius: 50%;
+  background: var(--rivet);
+  border: 5px solid color-mix(in srgb, var(--rivet) 70%, #3a2a12);
+  box-shadow: 0 1px 2px rgba(0,0,0,.35);
+  pointer-events: none;
+}
+
+.deck-hint {
+  position: absolute; right: var(--pad); bottom: 22px;
+  font-size: var(--step--1); color: var(--muted);
+}
+
+/* ==========================================================================
+   About + contact
+   ========================================================================== */
+
+.section { padding: clamp(72px, 10vw, 152px) var(--pad); }
+
+.about {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap);
+  align-items: start;
+}
+.about .portrait {
+  grid-column: 1 / span 4;
+  border-radius: 3px 3px 999px 999px;   /* a swatch strip with a photo on it */
+  overflow: hidden;
+  background: var(--stock);
+  box-shadow: 0 14px 32px -16px rgba(20,20,20,.35);
+}
+.about .portrait .ph::after { top: 12px; bottom: auto; }
+.about .text { grid-column: 6 / -1; }
+.about h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -.04em; line-height: .95; margin-bottom: clamp(24px, 3vw, 40px); max-width: 12ch; text-wrap: balance; }
+.about .bio { font-size: var(--step-1); line-height: 1.35; letter-spacing: -.01em; max-width: 34ch; }
+.about .bio + .bio { margin-top: .8em; }
+.specs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+  margin-top: clamp(32px, 4vw, 56px); padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+.specs h3 { font-size: inherit; font-weight: 400; color: var(--muted); margin-bottom: 8px; }
+
+.contact {
+  margin: 0 var(--pad) var(--pad);
+  padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px);
+  background: var(--ink); color: var(--stock);
+  border-radius: 4px 4px 28px 28px;
+  display: grid; grid-template-columns: 1fr auto; gap: var(--gap); align-items: end;
+}
+.contact h2 { font-size: var(--step-1); font-weight: 400; color: color-mix(in srgb, var(--stock) 70%, transparent); margin-bottom: 14px; }
+.contact .mail { font-size: var(--step-2); font-weight: 700; letter-spacing: -.035em; line-height: 1; overflow-wrap: anywhere; }
+.contact .links { display: flex; flex-direction: column; gap: 6px; text-align: right; font-size: var(--step--1); }
+
+.site-footer {
+  display: flex; justify-content: space-between; gap: var(--gap);
+  padding: 0 var(--pad) 20px; font-size: var(--step--1); color: var(--muted);
+}
+
+/* ---------- Image placeholders (replace with <img>) ---------- */
+
+.ph {
+  position: relative;
+  aspect-ratio: var(--ratio, 16 / 10);
+  background: var(--stock);
+  border: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 3px;
+}
+.ph::after {
+  content: attr(data-label);
+  position: absolute; left: 12px; bottom: 10px;
+  font-size: 12px; color: color-mix(in srgb, var(--ink) 66%, transparent);
+}
+
+/* ==========================================================================
+   Case pages: one strip, opened up
+   ========================================================================== */
+
+.case-strip {
+  margin: 0 var(--pad);
+  background: var(--stock); color: var(--ink);
+  border-radius: 4px 4px 32px 32px;
+  overflow: hidden;
+  box-shadow: 0 1px 1px rgba(20,20,20,.06), 0 24px 48px -28px rgba(20,20,20,.4);
+}
+.case-strip .field { aspect-ratio: 16 / 7; flex: none; place-items: center; align-content: center; padding: 24px; }
+.case-strip .mark { font-size: clamp(3rem, 11vw, 9rem); }
+.case-label {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap);
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(28px, 4vw, 52px);
+}
+.case-label h1 { grid-column: 1 / span 7; font-size: var(--step-3); font-weight: 700; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
+.case-label .lede { grid-column: 1 / span 7; font-size: var(--step-1); line-height: 1.3; letter-spacing: -.01em; max-width: 36ch; }
+.case-label dl {
+  grid-column: 9 / -1; grid-row: 1 / span 2;
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-content: start;
+  font-size: var(--step--1);
+}
+.case-label dt { color: color-mix(in srgb, var(--ink) 68%, transparent); }
+
+.case-part {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap);
+  padding: clamp(64px, 8vw, 128px) var(--pad) 0;
+}
+.case-part h2 { grid-column: 1 / span 4; font-size: var(--step-2); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.case-part .body { grid-column: 6 / -1; max-width: 58ch; font-size: var(--step-0); }
+.case-part .body p + p { margin-top: .9em; }
+.case-part .full { grid-column: 1 / -1; margin-top: clamp(20px, 3vw, 40px); }
+.case-part h3 { grid-column: 1 / -1; font-size: var(--step-0); font-weight: 700; margin-top: clamp(40px, 5vw, 72px); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.case-part h3 + .full { margin-top: 16px; }
+
+.logo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.logo-pair > div { aspect-ratio: 4 / 3; display: grid; place-items: center; border-radius: 3px; font-weight: 700; letter-spacing: -.04em; font-size: clamp(2.2rem, 6vw, 5rem); }
+.logo-pair .on-brand { background: var(--brand); color: var(--brand-ink); }
+.logo-pair .on-stock { background: var(--stock); color: var(--brand); }
+
+/* palette shown as swatch strips */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.swatch {
+  background: var(--stock); color: var(--ink);
+  border-radius: 3px 3px 18px 18px; overflow: hidden;
+  box-shadow: 0 10px 24px -16px rgba(20,20,20,.35);
+  font-size: var(--step--1);
+}
+.swatch .chip { aspect-ratio: 4 / 5; background: var(--c); }
+.swatch .info { padding: 12px 14px 18px; }
+.swatch b { display: block; font-size: var(--step-0); letter-spacing: -.01em; margin-bottom: 4px; }
+.swatch span { display: block; color: color-mix(in srgb, var(--ink) 68%, transparent); }
+
+.specimen { background: var(--stock); color: var(--ink); border-radius: 3px; }
+.specimen-row { display: grid; grid-template-columns: 14em 1fr; gap: var(--gap); padding: 22px 24px; align-items: baseline; }
+.specimen-row + .specimen-row { border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+.specimen-row .meta { font-size: var(--step--1); color: color-mix(in srgb, var(--ink) 68%, transparent); }
+.specimen-row .sample { font-size: var(--step-2); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+.specimen-row .sample.text { font-size: var(--step-1); font-weight: 400; letter-spacing: 0; }
+
+.gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+.gallery > * { grid-column: span 6; }
+.gallery > .wide { grid-column: 1 / -1; }
+
+/* next project: the next strip rising from the bottom */
+.next {
+  display: block;
+  margin: clamp(80px, 10vw, 160px) var(--pad) 0;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px) clamp(48px, 7vw, 96px);
+  background: var(--brand); color: var(--brand-ink);
+  border-radius: 4px 4px 0 0;
+  transform: translateY(24px);
+  transition: transform .6s var(--ease-out);
+}
+.next:hover, .next:focus-visible { transform: translateY(0); }
+.next strong { display: flex; align-items: center; gap: .25em; flex-wrap: wrap; font-size: var(--step-3); letter-spacing: -.04em; line-height: .95; }
+.next svg { width: .8em; height: .8em; flex: none; transition: transform .4s var(--ease-out); }
+.next:hover svg { transform: translateX(.12em); }
+.case-footer { position: relative; padding-top: 48px; }
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================================
+   Small screens: the deck is held closed and read as a stack
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  :root { --header-h: 56px; }
+  .site-header { font-size: 0.9375rem; }
+  .site-header nav a { display: inline-block; padding: 12px 2px; }
+
+  .deck { height: auto; min-height: 0; overflow: visible; padding: 8px var(--pad) 24px; --w: 100%; }
+  .deck ol { display: flex; flex-direction: column; }
+  .strip {
+    position: relative; left: auto; bottom: auto;
+    width: 100%; height: auto;
+    transform: rotate(var(--tilt, 0deg)) !important;
+    margin-top: -14px;
+  }
+  .strip:first-child { margin-top: 0; }
+  .strip:nth-child(odd) { --tilt: -.8deg; }
+  .strip:nth-child(even) { --tilt: .8deg; }
+  .strip a { flex-direction: row; min-height: 132px; border-radius: 3px 26px 26px 3px; }
+  .field { flex: 0 0 46%; place-items: center; align-content: center; padding: 10px; gap: 10px; }
+  .strip:not(.cover) .label { order: 0; padding-bottom: 14px; }
+  .strip.cover .field { flex: 0 0 46%; padding: 16px; align-content: start; }
+  .mark { font-size: 2rem; }
+  .label { justify-content: center; padding: 14px 16px; font-size: 13px; }
+  .label .title { font-size: 1.125rem; }
+  .strip.cover .field { padding: 16px; }
+  .strip.cover .cover-title { font-size: 1.5rem; }
+  .strip.cover:last-child .field { justify-items: start; text-align: left; }
+  .strip.cover:last-child .label { align-items: flex-start; text-align: left; justify-content: flex-start; padding-top: 32px; }
+  .strip.cover:last-child .field { padding-top: 32px; }
+  .rivet { display: none; }
+  .deck-hint { position: static; margin: 20px 0 0; }
+
+  .about .portrait, .about .text { grid-column: 1 / -1; }
+  .about .portrait { max-width: 64%; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .contact { grid-template-columns: 1fr; }
+  .contact .mail { font-size: clamp(1.25rem, 6vw, 2rem); overflow-wrap: normal; }
+  .chips i { width: 14px; }
+  .contact .links { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; text-align: left; }
+
+  .case-strip .field { aspect-ratio: 4 / 3; }
+  .case-label h1, .case-label .lede, .case-label dl { grid-column: 1 / -1; grid-row: auto; }
+  .case-part h2, .case-part .body { grid-column: 1 / -1; }
+  .swatches { grid-template-columns: 1fr 1fr; }
+  .specimen-row { grid-template-columns: 1fr; gap: 6px; }
+  .gallery > * { grid-column: 1 / -1; }
+  .site-footer { flex-direction: column; gap: 4px; }
+}
