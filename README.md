@@ -24,7 +24,7 @@ Each case page is one strip opened up: the colour field with the logo, a label w
 
 ## Everything marked placeholder
 
-- The four projects (Nordlys Kaffe, Fjord Arkitekter, Mosa Bageri, Hav Svømmeklub) are **made up**. Replace them with your own.
+- The three projects are real: Samey Robotics, Ølværten and LOOK AWAY. LOOK AWAY has its images (in images/look-away/); Samey and Ølværten still need logos, images and case text.
 - `hello@tomaskristjansson.dk` and the Instagram, LinkedIn and Behance links are placeholders.
 - Every white box with a dashed border is an image placeholder. Its label shows a good size for the image.
 - Text in [square brackets] is placeholder copy.
