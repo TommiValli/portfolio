@@ -98,3 +98,35 @@ window.addEventListener("pageshow", unflood);
 document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
+
+// ---------- Recently watched (Letterboxd) ----------
+// data/letterboxd.json is refreshed once a day by .github/workflows/letterboxd.yml.
+// If the file is missing, the line simply stays hidden.
+document.querySelectorAll("[data-letterboxd]").forEach(async (el) => {
+  try {
+    const res = await fetch(el.dataset.letterboxd, { cache: "no-cache" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const films = (data.films || []).slice(0, 3);
+    if (!films.length) return;
+    const add = (tag, text, cls) => {
+      const n = document.createElement(tag);
+      if (text) n.textContent = text;
+      if (cls) n.className = cls;
+      el.append(n);
+      return n;
+    };
+    add("span", "Recently watched", "watching-label");
+    films.forEach((f, i) => {
+      if (i) el.append(" · ");
+      const a = add("a", f.title);
+      a.href = f.link;
+      a.title = f.year ? `${f.title} (${f.year})` : f.title;
+      if (f.stars) add("span", ` ${f.stars}`, "stars");
+    });
+    el.append(" ");
+    const more = add("a", "on Letterboxd", "u");
+    more.href = data.profile;
+    el.hidden = false;
+  } catch (e) { /* no data yet */ }
+});

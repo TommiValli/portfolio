@@ -1,0 +1,30 @@
+# Once a day, save the latest films from Letterboxd for the site footer.
+# Run it by hand: GitHub → Actions → "Letterboxd films" → Run workflow.
+name: Letterboxd films
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest films
+        env:
+          LETTERBOXD_USER: "TommiValli"
+        run: python3 scripts/letterboxd.py
+      - name: Save if changed
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/letterboxd.json
+            git commit -m "Update recently watched films"
+            git push
+          fi

@@ -25,7 +25,7 @@ Each case page is one strip opened up: the colour field with the logo, a label w
 ## Everything marked placeholder
 
 - The three projects are real: Samey Robotics, Ølværten and LOOK AWAY. LOOK AWAY has its images (in images/look-away/); Samey and Ølværten still need logos, images and case text.
-- `hello@tomaskristjansson.dk` and the Instagram, LinkedIn and Behance links are placeholders.
+- Email (tomasvalgeir@gmail.com), Instagram and LinkedIn are real.
 - Every white box with a dashed border is an image placeholder. Its label shows a good size for the image.
 - Text in [square brackets] is placeholder copy.
 - Your CV: put it at `files/cv.pdf`, then follow the comment next to the CV line in `index.html` to turn it into a link.
@@ -90,3 +90,11 @@ Optional but smart: in your GitHub account settings, under **Pages**, verify the
 **Updating the site later:** change the files, then in GitHub Desktop write a summary, click **Commit to main** and then **Push origin**. The live site updates within a minute or two.
 
 **Before you send the link to studios:** replace the example projects, then remove the "Example projects for now" note in `index.html` (there's a comment above it).
+
+## Recently watched (Letterboxd)
+
+The footer shows your three latest films from letterboxd.com/TommiValli. Every morning a GitHub task (`.github/workflows/letterboxd.yml`, using `scripts/letterboxd.py`) reads your public Letterboxd feed and saves the films to `data/letterboxd.json`.
+
+- **Update it right now:** on github.com open the repository → **Actions** → **Letterboxd films** → **Run workflow**.
+- **Because GitHub adds commits by itself,** click **Fetch origin** and then **Pull origin** in GitHub Desktop before you start editing, so your copy is up to date.
+- **To remove it:** delete the `<p class="watching" …>` line from the footers and the `.github/workflows/letterboxd.yml` file.
