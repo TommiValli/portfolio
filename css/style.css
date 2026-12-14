@@ -100,8 +100,8 @@ ul { padding: 0; list-style: none; }
    ========================================================================== */
 
 .deck {
-  --w: clamp(136px, 11.4vw, 180px);          /* strip width */
-  --h: min(calc(100svh - var(--header-h) - 48px), 700px, calc(var(--w) * 4)); /* strip height */
+  --w: clamp(150px, 12.5vw, 198px);          /* strip width */
+  --h: min(calc(100svh - var(--header-h) - 48px), 770px, calc(var(--w) * 4)); /* strip height */
   --pivot: calc(var(--w) / 2);                /* rivet sits this far above the strip's bottom */
   position: relative;
   height: calc(100svh - var(--header-h));
