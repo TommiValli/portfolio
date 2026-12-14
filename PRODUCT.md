@@ -37,6 +37,8 @@ Reviewers usually look on a laptop, sometimes on a phone. They compare against o
 
 Name: Tomas Kristjansson. No existing personal logo or brand is binding yet.
 
+Tomas's own words for how the site should feel (December 2026): gets things done fast, doesn't give up, passionate, clean finished results ready to publish (no half-done projects), quick learner, project management, ideation. Show these through facts and finished work (the Samey booth every year since 2021, Ølværten brand + website with a commissioned illustrator, LOOK AWAY's complete deliverable set), not as a list of adjectives.
+
 ## Evidence on Hand
 
 - A mix of school projects and real client work exists but is not yet ready (text and images still being prepared).
