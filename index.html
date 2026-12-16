@@ -14,7 +14,8 @@
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261216145820">
+  <link rel="stylesheet" href="css/game.css?v=20261216145820">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -84,6 +85,28 @@
           </a>
         </li>
 
+        <li class="strip" style="--brand:#3d3f73; --brand-ink:#ecd27a">
+          <a href="work/casca.html">
+            <span class="field has-img"><img class="art" src="images/casca/strip.jpg" alt="" width="279" height="900"><span class="chips" aria-hidden="true"><i style="--c:#3d3f73"></i><i style="--c:#ecd27a"></i><i style="--c:#eaaf65"></i></span></span>
+            <span class="label">
+              <span class="title">Casca</span>
+              <span>Packaging</span>
+              <span class="code">3D3F73 · 2026</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="strip" style="--brand:#c07a52; --brand-ink:#201d18">
+          <a href="work/det-forste-kys.html">
+            <span class="field has-img"><img class="art" src="images/det-forste-kys/strip.jpg" alt="" width="650" height="850" style="object-position: 40% 50%"><span class="chips" aria-hidden="true"><i style="--c:#c07a52"></i><i style="--c:#618b87"></i><i style="--c:#f3efe7"></i></span></span>
+            <span class="label">
+              <span class="title">Det Første Kys</span>
+              <span>Animation, posters</span>
+              <span class="code">C07A52 · 2026</span>
+            </span>
+          </a>
+        </li>
+
         <li class="strip cover" style="--a:40deg">
           <a href="#contact">
             <span class="field"><span class="cover-title">Your studio next?</span></span>
@@ -94,7 +117,7 @@
         </li>
       </ol>
       <span class="rivet" aria-hidden="true"></span>
-      <p class="deck-hint">3 brand identities · 2021–now</p>
+      <p class="deck-hint"></p>
     </section>
 
     <!-- ============ ABOUT ============ -->
@@ -102,13 +125,13 @@
       <div class="portrait"><img src="images/tomas.jpg" alt="Tomas Kristjansson smiling in a black T-shirt in front of a dark brick wall" width="1023" height="1537" loading="lazy"></div>
 
       <div class="text">
-        <h2 class="sr-only">About me</h2>
-        <p class="bio">I am an Icelandic-Danish graphic designer in Copenhagen, studying Graphic Design at DMJX.</p>
+        <h2 class="lead">I am an Icelandic&#8209;Danish graphic designer in Copenhagen, studying Graphic Design at DMJX.</h2>
         <p class="bio">I love how one simple idea can become a whole identity: a logo, a website, a beer mascot, a 60&nbsp;m² exhibition stand.</p>
         <p class="bio">For five years I&rsquo;ve worked across branding, digital design and project management alongside my studies. Now I&rsquo;m looking for a studio that will challenge my thinking, where I can learn from good people and make work I&rsquo;m proud of.</p>
       </div>
 
-      <!-- Experience sits under the photo, on the same line as the skills -->
+      <!-- Under the photo and text: experience, education and skills as three columns -->
+      <div class="facts">
       <div class="exp">
         <h3>Experience</h3>
         <ol>
@@ -117,6 +140,8 @@
           <li><span class="when">2022&ndash;23</span><span><b>Graphic Designer</b>, Bait A/S</span></li>
           <li><span class="when">2021&ndash;22</span><span><b>Design &amp; Marketing Intern</b>, WALLY and WHIZ</span></li>
         </ol>
+      </div>
+      <div class="exp">
         <h3>Education</h3>
         <ol>
           <li><span class="when">2025&ndash;28</span><span><b>BA Graphic Design</b>, DMJX</span></li>
@@ -124,7 +149,6 @@
           <li><span class="when">2020&ndash;22</span><span><b>AP Design, Technology &amp; Business</b>, EK Copenhagen<span class="sub">Marketing &amp; Communication</span></span></li>
         </ol>
       </div>
-
       <div class="specs">
         <div>
           <h3>I do</h3>
@@ -139,19 +163,36 @@
           <ul><li>Illustrator</li><li>InDesign</li><li>Photoshop</li><li>Figma</li><li>WordPress</li><li>Elementor</li></ul>
         </div>
       </div>
+      </div>
     </section>
 
-    <!-- ============ TAKEN APART: things I rebuild to learn how they work ============ -->
-    <section class="taken" aria-labelledby="taken-title">
-      <div>
+    <!-- ============ TAKEN APART: a game I rebuilt to learn how it works. Playable right here. ============ -->
+    <section class="taken" id="play" aria-labelledby="taken-title">
+      <div class="taken-head">
         <h2 id="taken-title">When I like something, I take it apart.</h2>
-        <p>I rebuild it until I know how it&rsquo;s made.</p>
+        <div class="text">
+          <p>I rebuild it until I know how it&rsquo;s made. This one started as a colour memory game I couldn&rsquo;t stop thinking about, so I made my own version. Have a go. It&rsquo;s also the page you land on when a link is broken.</p>
+          <ul>
+            <li>Colours are built from hue, saturation and brightness, the same sliders as the colour picker in Photoshop.</li>
+            <li>Scoring uses CIEDE2000, the formula print and paint use to measure how different two colours look to the eye.</li>
+            <li>Every game deals three different kinds of colour, from vivid to muted, so no round is a free pass.</li>
+          </ul>
+        </div>
       </div>
-      <a class="play-card" href="404.html">
-        <span class="sw" aria-hidden="true"><i style="--c:#e8553d"></i><i style="--c:#2f6b4f"></i><i style="--c:#c9b8e8"></i></span>
-        <span class="t"><b>404: Swatch not found</b><span>A colour memory game. It&rsquo;s also my 404 page.</span></span>
-        <span class="go">Play &rarr;</span>
-      </a>
+      <div class="game">
+        <div class="wrap">
+          <div class="play">
+            <div class="gtop"><b>404: Swatch not found</b><span id="best"></span></div>
+            <div id="card" aria-live="polite"></div>
+            <p class="ghint" id="hint"></p>
+          </div>
+          <aside class="side" aria-label="Your scores">
+            <div class="gtop"><b>Your swatches</b><span id="cnt"></span></div>
+            <div class="board" id="chips"></div>
+            <p class="gnote" id="bnote">Saved in this browser.</p>
+          </aside>
+        </div>
+      </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
@@ -161,8 +202,8 @@
         <a class="mail u" href="mailto:tomasvalgeir@gmail.com">tomasvalgeir@<wbr>gmail.com</a>
       </div>
       <div class="links">
-        <a class="u" href="https://www.instagram.com/tomas_valgeir/" rel="noopener">Instagram</a>
-        <a class="u" href="https://www.linkedin.com/in/tomas-valgeir/" rel="noopener">LinkedIn</a>
+        <a class="u" href="https://www.instagram.com/tomas_valgeir/" rel="noopener">Instagram <span aria-hidden="true">&#8599;</span></a>
+        <a class="u" href="https://www.linkedin.com/in/tomas-valgeir/" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       </div>
     </section>
   </main>
@@ -173,6 +214,7 @@
     <span>tomaskristjansson.dk</span>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261216145820"></script>
+  <script src="js/game.js?v=20261216145820"></script>
 </body>
 </html>

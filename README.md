@@ -99,6 +99,6 @@ The footer shows your three latest films from letterboxd.com/TommiValli. Every m
 - **Because GitHub adds commits by itself,** click **Fetch origin** and then **Pull origin** in GitHub Desktop before you start editing, so your copy is up to date.
 - **To remove it:** delete the `<p class="watching" …>` line from the footers and the `.github/workflows/letterboxd.yml` file.
 
-## 404 page: Swatch not found
+## Colour game: Swatch not found
 
-`404.html` (in the root folder, where GitHub Pages looks for it) is the colour memory game. GitHub Pages shows it for any address that doesn't exist, and the homepage links to it from the "When I like something, I take it apart" section. Its paths start with `/` so it works at any depth.
+The colour memory game lives in `css/game.css` and `js/game.js`. It is playable on the homepage, in the "When I like something, I take it apart" section (`#play`), and it is also the 404 page: `404.html` (in the root folder, where GitHub Pages looks for it) loads the same two files. GitHub Pages shows it for any address that doesn't exist; its paths start with `/` so it works at any depth.

@@ -1,0 +1,65 @@
+/* 404: Swatch not found, the colour memory game.
+   Used on the homepage (#play) and on 404.html. Every rule is scoped to .game. */
+@media (prefers-reduced-motion:reduce){.game *,.game *::before,.game *::after{animation:none!important;transition:none!important}}
+/* ---------- the game ---------- */
+:where(.game) button{font:inherit;color:inherit;cursor:pointer}
+:where(.game) *{min-width:0}
+.game .wrap{display:flex;gap:28px;align-items:stretch;justify-content:center;flex-wrap:wrap;padding:16px 0 24px;width:100%}
+.game .play{width:min(94vw,520px,calc((100svh - 110px)*.84))}
+.game .side{width:300px;display:flex;flex-direction:column}
+.game .board{flex:1 1 0;min-height:0;overflow:auto;contain:size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start;padding:4px 4px 12px;margin:0 -4px}
+@media(max-width:880px){.game .side{width:min(94vw,520px)}.game .board{flex:none;contain:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+.game .chip{background:#fff;color:#141414;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 20px -10px rgba(0,0,0,.35);animation:swatch-in .4s ease both}
+.game .chip .c{aspect-ratio:1/.82;position:relative;padding:9px 10px;display:flex;flex-direction:column;justify-content:space-between}
+.game .chip .rk{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.game .chip .tag{position:absolute;top:8px;right:8px;background:#fff;color:#111;font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px}
+.game .chip .dots{display:flex;gap:3px}.game .chip .dots i{flex:1;height:9px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.game .chip .l{padding:8px 10px 10px;line-height:1.25}
+.game .chip .l b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game .chip .l strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.game .chip .l span{display:block;font-size:12px;color:#6b6b66;font-variant-numeric:tabular-nums}
+.game .chip.new{outline:3px solid var(--ink);outline-offset:2px}
+.game .empty{grid-column:1/-1;border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);border-radius:8px;padding:28px 16px;color:var(--muted);font-size:14px;text-align:center}
+.game .gnote{color:var(--muted);font-size:13px;margin:6px 0 0}
+.game .gtop{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font-size:15px}
+.game .gtop b{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.game .gtop span{color:var(--muted)}
+.game #card{--k:#111;--sw:clamp(44px,11cqw,62px);container-type:inline-size;position:relative;aspect-ratio:5/6;border-radius:26px;overflow:hidden;color:var(--k);background:#8f8;transition:background-color .35s,color .35s;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 50px -18px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:none}
+.game #card>*{animation:swatch-in .3s ease both}
+@keyframes swatch-in{from{opacity:0;transform:translateY(6px)}}
+.game .tl,.game .tr,.game .bl{position:absolute;z-index:2}
+.game .tl{top:22px;left:24px;font-size:14px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.game .tr{top:14px;right:24px;text-align:right;max-width:75%}
+.game .bl{bottom:24px;left:24px;font-size:13px;font-weight:600;opacity:.7}
+.game .big{font-size:clamp(64px,22vw,118px);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.game .big .dec{opacity:.38}
+.game .fin .big{font-size:clamp(56px,17vw,118px)}
+.game .big small{font-size:.32em;letter-spacing:-.02em;opacity:.5;margin-left:.1em}
+.game .sub{font-size:14px;font-weight:600;margin-top:6px}
+.game .fab{position:absolute;z-index:3;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s}
+.game .fab:hover{transform:scale(1.06)}.game .fab:active{transform:scale(.94)}
+.game .fab:focus-visible,.game .sl:focus-visible,.game .txt:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 0 6px #111}
+.game .fab svg{width:26px;height:26px}
+.game .hero{position:absolute;left:24px;right:24px;bottom:100px}
+.game .hero .ttl{font-size:clamp(40px,11vw,62px);line-height:.95;letter-spacing:-.04em;margin:0 0 16px;font-weight:700;max-width:9ch}
+.game .hero .ttl span{display:block;font-size:2.1em;letter-spacing:-.06em;line-height:.9}
+.game .hero p{margin:0;max-width:30ch;font-size:16px;font-weight:500}
+.game .sls{position:absolute;inset:0 auto 0 0;display:flex;z-index:2}
+.game .sl{position:relative;flex:none;width:var(--sw);height:100%;cursor:ns-resize;outline:0}
+.game .knob{position:absolute;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none;transition:transform .12s}
+.game .sl.on .knob{transform:scale(1.25)}
+.game .pick .tl{left:calc(var(--sw)*3 + 20px)}.game .pick .bl{left:calc(var(--sw)*3 + 20px);text-transform:none}
+.game .half{position:absolute;left:0;right:0;height:50%;transition:background-color .35s}
+.game .half.a{top:0}.game .half.b{bottom:0}
+.game .cap{position:absolute;left:24px;bottom:20px;font-size:13px;font-weight:600;line-height:1.35}
+.game .cap span{display:block;opacity:.6;font-weight:500}
+.game .cap b{font-size:15px;font-variant-numeric:tabular-nums}
+.game .say{font-size:16px;font-weight:600;margin-top:8px;line-height:1.3}
+.game .hint2{font-size:14px;font-weight:500;opacity:.7;margin-top:4px}
+.game .rows{position:absolute;left:24px;right:24px;bottom:96px;display:grid;gap:8px;z-index:2}
+.game .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;align-items:center;gap:0;height:clamp(32px,6.4vw,42px);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.9);color:#111;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.game .row i{height:100%}.game .row span{text-align:center;font-size:15px}
+.game .legend{display:flex;gap:0;font-size:12px;font-weight:600;opacity:.65;margin-right:64px}
+.game .legend span{flex:1}
+.game .txt{position:absolute;z-index:3;left:20px;bottom:26px;border:0;background:rgba(255,255,255,.9);color:#111;height:44px;padding:0 18px;border-radius:22px;font-weight:600;font-size:15px}
+.game .ghint{color:var(--muted);font-size:14px;text-align:center;margin:12px 0 0;min-height:1.4em}
