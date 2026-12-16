@@ -98,3 +98,7 @@ The footer shows your three latest films from letterboxd.com/TommiValli. Every m
 - **Update it right now:** on github.com open the repository → **Actions** → **Letterboxd films** → **Run workflow**.
 - **Because GitHub adds commits by itself,** click **Fetch origin** and then **Pull origin** in GitHub Desktop before you start editing, so your copy is up to date.
 - **To remove it:** delete the `<p class="watching" …>` line from the footers and the `.github/workflows/letterboxd.yml` file.
+
+## 404 page: Swatch not found
+
+`404.html` (in the root folder, where GitHub Pages looks for it) is the colour memory game. GitHub Pages shows it for any address that doesn't exist, and the homepage links to it from the "When I like something, I take it apart" section. Its paths start with `/` so it works at any depth.
