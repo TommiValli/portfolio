@@ -83,6 +83,68 @@ if (deck) {
   });
 }
 
+// ---------- Phones: flip through the deck ----------
+// Below 761px the strips sit in a row you swipe through (see the small-screen CSS).
+// The strip nearest the middle stands up and floods the page with its colour;
+// the others swing away around a rivet below the screen.
+if (deck) {
+  const row = deck.querySelector("ol");
+  const strips = [...row.querySelectorAll(".strip")];
+  const hint = deck.querySelector(".deck-hint");
+  const hintText = hint ? hint.textContent : "";
+  const TILT = 5;   // degrees per strip away from the middle
+  let current = -1, inView = true, ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (wide.matches) return;
+    const mid = row.getBoundingClientRect().left + row.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    strips.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const d = (r.left + r.width / 2 - mid) / (r.width + 12);   // in strips, 0 = middle
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      const a = calm ? 0 : Math.max(-3, Math.min(3, d)) * TILT;
+      s.style.setProperty("--a", a.toFixed(2) + "deg");
+      s.style.setProperty("--z", 10 - Math.round(Math.abs(d)));
+    });
+    if (best !== current) {
+      current = best;
+      strips.forEach((s, i) => s.classList.toggle("is-current", i === best));
+      if (hint) {
+        hint.textContent = "";
+        const c = document.createElement("span");
+        c.className = "count";
+        c.textContent = String(best + 1).padStart(2, "0") + " / " + String(strips.length).padStart(2, "0");
+        hint.append(c, "Swipe to flip through");
+      }
+    }
+    if (inView && !strips[best].classList.contains("cover")) flood(strips[best]); else unflood();
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  row.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  wide.addEventListener("change", () => {
+    if (wide.matches) { if (hint) hint.textContent = hintText; unflood(); }
+    else request();
+  });
+
+  // Only colour the page while the deck is on screen.
+  new IntersectionObserver(([e]) => { inView = e.intersectionRatio > 0.5; request(); }, { threshold: [0, 0.5, 1] }).observe(deck);
+
+  // Tapping a strip at the side brings it to the middle instead of opening it.
+  strips.forEach((s, i) => {
+    s.querySelector("a").addEventListener("click", (e) => {
+      if (wide.matches || i === current) return;
+      e.preventDefault();
+      s.scrollIntoView({ behavior: calm ? "auto" : "smooth", inline: "center", block: "nearest" });
+    });
+  });
+
+  request();
+}
+
 // ---------- "Next project" strip on case pages ----------
 document.querySelectorAll(".next").forEach((el) => {
   el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") flood(el); });
