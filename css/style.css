@@ -184,6 +184,8 @@ ul { padding: 0; list-style: none; }
   pointer-events: none;
 }
 
+.fan-track { display: none; }   /* phones only, see the small-screen rules */
+
 .deck-hint {
   position: absolute; right: var(--pad); bottom: 22px;
   font-size: var(--step--1); color: var(--muted);
@@ -391,7 +393,7 @@ ul { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   Small screens: the deck becomes a row of strips you swipe through
+   Small screens: one fan on one rivet, turned by swiping
    ========================================================================== */
 
 @media (max-width: 760px) {
@@ -399,32 +401,27 @@ ul { padding: 0; list-style: none; }
   .site-header { font-size: 0.9375rem; }
   .site-header nav a { display: inline-block; padding: 12px 2px; }
 
-  /* The deck becomes a row you swipe through: the strip in the middle stands up,
-     its neighbours swing away around a rivet below the screen, like flipping a fan deck.
-     js/main.js sets each strip's --a from its distance to the middle. */
+  /* The deck stays one fan on one rivet. Swiping turns the fan: the strip in the
+     middle stands up, the others lean away. js/main.js adds an invisible swipe
+     track (.fan-track) on top and sets each strip's --a from the swipe position. */
   .deck {
-    --w: min(54vw, 250px);
-    --h: min(calc(100svh - var(--header-h) - 132px), calc(var(--w) * 2.8));
-    height: auto; min-height: 0; overflow: visible; padding: 0 0 8px;
+    --w: min(52vw, 240px);
+    --h: min(calc(100svh - var(--header-h) - 96px), calc(var(--w) * 2.9));
+    height: calc(var(--h) + 96px); min-height: 0;
   }
-  .deck ol {
-    display: flex; gap: 12px;
-    overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scrollbar-width: none;
-    padding: 28px calc(50% - var(--w) / 2) 44px;
+  .strip { transition: none; bottom: 40px; }
+  .rivet { bottom: calc(40px + var(--pivot)); }
+  .fan-track {
+    position: absolute; inset: 0; z-index: 40;
+    display: flex; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-tap-highlight-color: transparent;
   }
-  .deck ol::-webkit-scrollbar { display: none; }
-  .strip {
-    position: relative; left: auto; bottom: auto; flex: none;
-    scroll-snap-align: center; scroll-snap-stop: always;
-    transform-origin: 50% 150%;
-    transform: rotate(var(--a, 0deg));
-    transition: none;
-  }
-  .rivet { display: none; }
+  .fan-track::-webkit-scrollbar { display: none; }
+  .fan-track span { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
   /* the page takes the middle strip's colour, so give that strip a thin edge */
   .strip.is-current:not(.cover) a { box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-ink) 22%, transparent), 0 18px 36px -14px rgba(0,0,0,.45); }
-  .deck-hint { position: static; margin: 0 var(--pad); text-align: center; }
+  .deck-hint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; z-index: 41; pointer-events: none; }
   .deck-hint .count { color: var(--fg); font-weight: 700; margin-right: .5em; }
 
   .about { grid-template-columns: minmax(0, 1fr); }

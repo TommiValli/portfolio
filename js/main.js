@@ -83,31 +83,39 @@ if (deck) {
   });
 }
 
-// ---------- Phones: flip through the deck ----------
-// Below 761px the strips sit in a row you swipe through (see the small-screen CSS).
-// The strip nearest the middle stands up and floods the page with its colour;
-// the others swing away around a rivet below the screen.
+// ---------- Phones: turn the fan by swiping ----------
+// Below 761px every strip stays on the one rivet. An invisible track on top of the
+// deck takes the swipe (with native momentum); each page of the track is one strip,
+// so a swipe always stops with a strip standing straight up in the middle.
+// The middle strip floods the page with its colour, like hovering on desktop.
 if (deck) {
-  const row = deck.querySelector("ol");
-  const strips = [...row.querySelectorAll(".strip")];
+  const strips = [...deck.querySelectorAll(".strip")];
+  const n = strips.length;
   const hint = deck.querySelector(".deck-hint");
   const hintText = hint ? hint.textContent : "";
-  const TILT = 5;   // degrees per strip away from the middle
+  const STEP = 22;   // degrees between strips in the fan
+
+  const track = document.createElement("div");
+  track.className = "fan-track";
+  track.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < n; i++) track.append(document.createElement("span"));
+  deck.append(track);
+
   let current = -1, inView = true, ticking = false;
+  const pos = () => track.scrollLeft / Math.max(1, track.clientWidth);   // 0 … n-1
+  const goTo = (i, smooth = !calm) => track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
 
   const update = () => {
     ticking = false;
     if (wide.matches) return;
-    const mid = row.getBoundingClientRect().left + row.clientWidth / 2;
-    let best = 0, bestD = Infinity;
+    const p = pos();
     strips.forEach((s, i) => {
-      const r = s.getBoundingClientRect();
-      const d = (r.left + r.width / 2 - mid) / (r.width + 12);   // in strips, 0 = middle
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
-      const a = calm ? 0 : Math.max(-3, Math.min(3, d)) * TILT;
-      s.style.setProperty("--a", a.toFixed(2) + "deg");
-      s.style.setProperty("--z", 10 - Math.round(Math.abs(d)));
+      const d = i - p;
+      s.style.setProperty("--a", (d * STEP).toFixed(2) + "deg");
+      s.style.setProperty("--lift", "0px");
+      s.style.setProperty("--z", 20 - Math.round(Math.abs(d) * 2));
     });
+    const best = Math.max(0, Math.min(n - 1, Math.round(p)));
     if (best !== current) {
       current = best;
       strips.forEach((s, i) => s.classList.toggle("is-current", i === best));
@@ -115,7 +123,7 @@ if (deck) {
         hint.textContent = "";
         const c = document.createElement("span");
         c.className = "count";
-        c.textContent = String(best + 1).padStart(2, "0") + " / " + String(strips.length).padStart(2, "0");
+        c.textContent = String(best + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
         hint.append(c, "Swipe to flip through");
       }
     }
@@ -123,24 +131,31 @@ if (deck) {
   };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
-  row.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request);
+  track.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", () => { if (!wide.matches) { goTo(current < 0 ? 0 : current, false); request(); } });
   wide.addEventListener("change", () => {
     if (wide.matches) { if (hint) hint.textContent = hintText; unflood(); }
-    else request();
+    else { goTo(current < 0 ? 0 : current, false); request(); }
   });
 
-  // Only colour the page while the deck is on screen.
+  // Only colour the page while the fan is on screen.
   new IntersectionObserver(([e]) => { inView = e.intersectionRatio > 0.5; request(); }, { threshold: [0, 0.5, 1] }).observe(deck);
 
-  // Tapping a strip at the side brings it to the middle instead of opening it.
-  strips.forEach((s, i) => {
-    s.querySelector("a").addEventListener("click", (e) => {
-      if (wide.matches || i === current) return;
-      e.preventDefault();
-      s.scrollIntoView({ behavior: calm ? "auto" : "smooth", inline: "center", block: "nearest" });
-    });
+  // A tap goes through the track to the strip under the finger: the middle strip
+  // opens, a strip at the side turns to the middle.
+  track.addEventListener("click", (e) => {
+    track.style.pointerEvents = "none";
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    track.style.pointerEvents = "";
+    const s = hit && hit.closest(".strip");
+    if (!s) return;
+    const i = strips.indexOf(s);
+    if (i === current) s.querySelector("a").click();
+    else goTo(i);
   });
+
+  // Keyboard users tab through the strips; turn the fan to follow them.
+  strips.forEach((s, i) => s.querySelector("a").addEventListener("focus", () => { if (!wide.matches && i !== current) goTo(i); }));
 
   request();
 }
