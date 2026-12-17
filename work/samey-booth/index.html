@@ -36,17 +36,45 @@ h1{margin:0;font-size:17px;font-weight:700;letter-spacing:.01em}
 @media (pointer:fine){.touch{display:none}}
 @media (max-width:760px){.views{display:none}}
 .note{position:fixed;right:12px;bottom:12px;font-size:12px;background:var(--glass);padding:6px 10px;border-radius:8px;opacity:.85}
+#start{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(8,20,36,.35);backdrop-filter:blur(1px);cursor:pointer;transition:opacity .25s}
+#start[hidden]{display:grid;opacity:0;pointer-events:none}
+#start .box{background:var(--glass);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:22px 26px;max-width:440px;text-align:center}
+#start .go{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin:0 0 16px}
+#start .go i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(255,210,26,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,210,26,0)}100%{box-shadow:0 0 0 0 rgba(255,210,26,0)}}
+#start dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0;text-align:left;font-size:14px;align-items:center}
+#start dt{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+#start dd{margin:0;opacity:.9}
+kbd{font:700 12px Montserrat,sans-serif;min-width:26px;height:26px;padding:0 6px;display:inline-grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-bottom-width:3px}
+#start .or{opacity:.6;font-size:12px;align-self:center}
+@media (pointer:coarse){#start .kb{display:none}}
+@media (pointer:fine){#start .touch{display:none}}
 </style>
 <div class="top">
   <div class="card">
     <h1>Samey Robotics booth</h1>
-    <p class="help kb">Drag to look · WASD / arrow keys to walk · Shift to run</p>
+    <p class="help kb">Drag to look · WASD / arrows to walk · Q / E to turn · Shift to run</p>
     <p class="help touch">Drag to look · use the joystick to walk</p>
   </div>
   <div class="views" id="views"></div>
 </div>
 <div id="joy"><div id="knob"></div></div>
 <div class="note">Walls to floor plan 3BB201-C · furniture is a placeholder</div>
+<div id="start" role="button" tabindex="0" aria-label="Start exploring the booth">
+  <div class="box">
+    <p class="go"><i></i><span class="kb">Click to explore</span><span class="touch">Tap to explore</span></p>
+    <dl class="kb">
+      <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span class="or">or</span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Walk</dd>
+      <dt><kbd>Shift</kbd></dt><dd>Hold to run</dd>
+      <dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Turn left / right</dd>
+      <dt><kbd>Drag</kbd></dt><dd>Look around with the mouse</dd>
+    </dl>
+    <dl class="touch">
+      <dt><kbd>Drag</kbd></dt><dd>Look around</dd>
+      <dt><kbd>Joystick</kbd></dt><dd>Walk, bottom left</dd>
+    </dl>
+  </div>
+</div>
 <div id="load"><div><b>SAMEY ROBOTICS</b><span id="loadtxt">Loading wall graphics…</span></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -236,6 +264,17 @@ views.addEventListener('click', e => { const b=e.target.closest('button'); if(!b
   const to = VIEWS[+b.dataset.i][1](); let dy = to.yaw-cam.yaw; dy = Math.atan2(Math.sin(dy),Math.cos(dy));
   tween = {from:{...cam}, to:{...to, yaw:cam.yaw+dy}, t:0}; });
 Object.assign(cam, VIEWS[0][1]());
+
+// ---------- "Click to explore" ----------
+// Inside the case page the keys only reach the model once it has focus, so a click
+// starts it. If focus leaves (a click on the page around it), the prompt comes back.
+const start = document.getElementById('start');
+const begin = () => { start.hidden = true; window.focus(); };
+start.addEventListener('pointerdown', e => { e.preventDefault(); begin(); });
+start.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); begin(); } });
+if (matchMedia('(pointer:fine)').matches) {
+  addEventListener('blur', () => { start.hidden = false; start.querySelector('.go .kb').textContent = 'Click to continue'; });
+}
 
 addEventListener('keydown', e => { if (e.target.closest?.('button') && (e.key===' '||e.key==='Enter')) return; keys[e.code]=true; if(e.code.startsWith('Arrow')) e.preventDefault(); });
 addEventListener('keyup', e => keys[e.code]=false);
