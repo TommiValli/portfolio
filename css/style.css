@@ -495,3 +495,8 @@ ul { padding: 0; list-style: none; }
 /* Placeholder: logo centred in a strip field */
 .field .art.logo { object-fit: contain; object-position: 14% 50%; padding: 12% 0 18%; }
 .gallery img.ph { object-fit: contain; background: #1b3e6b; }
+.field .art.top { object-position: 50% 0%; }
+.case-part .booth-3d { margin: clamp(20px, 3vw, 40px) 0 0; }
+.swatches.full { margin-top: var(--gap); }
+.logo-pair .on-art img { object-position: 50% 50%; }
+@media (min-width: 761px) { .swatches.three { grid-template-columns: repeat(3, 1fr); } }
