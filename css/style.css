@@ -485,3 +485,9 @@ ul { padding: 0; list-style: none; }
   .site-footer > :last-child { grid-column: auto; text-align: left; }
   .watching { text-align: left; }
 }
+
+/* Samey: walkable 3D booth under the case strip */
+.booth-3d { margin: clamp(20px, 3vw, 40px) var(--pad) 0; }
+.booth-3d iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px 4px 32px 32px; background: #c9ced5; box-shadow: 0 1px 1px rgba(20,20,20,.06), 0 24px 48px -28px rgba(20,20,20,.4); }
+.booth-3d figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 12px; font-size: 14px; color: color-mix(in srgb, var(--ink) 68%, transparent); }
+@media (max-width: 760px) { .booth-3d iframe { aspect-ratio: 1 / 1; border-radius: 4px 4px 24px 24px; } }
