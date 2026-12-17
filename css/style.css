@@ -345,6 +345,7 @@ ul { padding: 0; list-style: none; }
 }
 .case-label h1 { grid-column: 1 / 7; font-size: clamp(1.9rem, 1.1rem + 2.2vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
 .case-label .lede { grid-column: 1 / 7; font-size: var(--step-0); line-height: 1.5; letter-spacing: 0; max-width: 52ch; }
+.case-label .lede p + p { margin-top: .75em; }
 .case-label dl {
   grid-column: 7 / -1; grid-row: 1 / span 2;
   display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-content: start;
@@ -500,3 +501,4 @@ ul { padding: 0; list-style: none; }
 .swatches.full { margin-top: var(--gap); }
 .logo-pair .on-art img { object-position: 50% 50%; }
 @media (min-width: 761px) { .swatches.three { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .case-strip .field.has-img video.art { object-position: var(--m-pos, 50% 50%); } }
