@@ -89,7 +89,9 @@ if (deck) {
 // so a swipe always stops with a strip standing straight up in the middle.
 // The middle strip floods the page with its colour, like hovering on desktop.
 if (deck) {
-  const strips = [...deck.querySelectorAll(".strip")];
+  // On phones the projects run in reverse (newest first), between the two covers.
+  const all = [...deck.querySelectorAll(".strip")];
+  const strips = [all[0], ...all.slice(1, -1).reverse(), all[all.length - 1]];
   const n = strips.length;
   const hint = deck.querySelector(".deck-hint");
   const hintText = hint ? hint.textContent : "";
