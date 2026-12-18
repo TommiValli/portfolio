@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload in progress — Tomas Kristjansson</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=20261218135503">
+</head>
+<!--
+  One page for every case that isn't ready yet. Link to it as in-progress.html?p=casca
+  (the keys are in the list in the script at the bottom). When a case is ready,
+  point its links back at its own page, e.g. work/casca.html.
+-->
+<body style="--brand:#141414; --brand-ink:#fbfbf9">
+  <a class="skip" href="#case">Skip to content</a>
+
+  <header class="site-header">
+    <a class="name" href="../">Tomas Kristjansson</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#work" aria-current="page">Work</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="case">
+    <article class="case-strip">
+      <div class="field" aria-hidden="true"></div>
+      <div class="case-label">
+        <h1>Upload in progress</h1>
+        <div class="lede">
+          <p id="ip-text">This project isn&rsquo;t ready to show yet. I&rsquo;m putting the case together right now, so check back soon.</p>
+        </div>
+        <dl>
+          <dt>Project</dt><dd id="ip-project">Coming soon</dd>
+          <dt>Status</dt><dd>Upload in progress</dd>
+        </dl>
+      </div>
+    </article>
+
+    <a class="next" href="../#work">
+      <strong>Back to all work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></strong>
+    </a>
+  </main>
+
+  <footer class="site-footer case-footer">
+    <span>© <span data-year>2026</span> Tomas Kristjansson</span>
+    <p class="watching" data-letterboxd="../data/letterboxd.json" hidden></p>
+    <a class="u" href="mailto:tomasvalgeir@gmail.com">tomasvalgeir@gmail.com</a>
+  </footer>
+
+<script>
+/* Name and colours of the project this page stands in for */
+(() => {
+  const projects = {
+    'casca':          { name: 'Casca',          brand: '#501e24', ink: '#fbefb5' },
+    'det-forste-kys': { name: 'Det Første Kys', brand: '#c4663a', ink: '#201d18' },
+    'oelvaerten':     { name: 'Ølværten',       brand: '#d48a2a', ink: '#1f1611' }
+  };
+  const p = projects[new URLSearchParams(location.search).get('p')];
+  if (!p) return;
+  document.body.style.setProperty('--brand', p.brand);
+  document.body.style.setProperty('--brand-ink', p.ink);
+  document.getElementById('ip-project').textContent = p.name;
+  document.title = p.name + ': upload in progress — Tomas Kristjansson';
+})();
+</script>
+  <script src="../js/main.js?v=20261218134123"></script>
+</body>
+</html>
