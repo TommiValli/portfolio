@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404: Swatch not found — Tomas Kristjansson</title>
+  <title>404: Play a colour game — Tomas Kristjansson</title>
   <meta name="description" content="A colour memory game by Tomas Kristjansson, and the page you see when a link on tomaskristjansson.dk is broken.">
   <meta name="robots" content="noindex">
   <!-- Paths start with / because GitHub Pages shows this file for any missing address, at any depth -->
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=20261217235340">
-  <link rel="stylesheet" href="/css/game.css?v=20261217235340">
+  <link rel="stylesheet" href="/css/style.css?v=20261218134326">
+  <link rel="stylesheet" href="/css/game.css?v=20261218134326">
 <style>
 /* ---------- page around the game ---------- */
 .game{padding:8px var(--pad) clamp(48px,6vw,96px)}
-.lost{max-width:520px;margin:0 auto 18px;text-align:center;font-size:var(--step-0)}
-.lost[hidden]{display:none}
+.lost{max-width:720px;margin:clamp(24px,5vw,72px) auto clamp(28px,4vw,48px);text-align:center}
+.lost h1{font-size:var(--step-2);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.lost p{margin-top:16px;font-size:var(--step-0);color:var(--muted);text-wrap:pretty}
 .how{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--line);margin:0 var(--pad)}
 .how h2{grid-column:1/span 5;font-size:var(--step-2);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
 .how .text{grid-column:7/-1}
@@ -39,10 +40,13 @@
   </header>
 
   <main class="game">
-    <p class="lost" id="lost" hidden>That page doesn&rsquo;t exist. <a class="u" href="/">Back to my work</a>, or play a round first.</p>
+    <div class="lost">
+      <h1>This page doesn&rsquo;t exist,<br>so here&rsquo;s a game instead.</h1>
+      <p>See a colour for five seconds, then rebuild it from memory. Or <a class="u" href="/">go back to my work</a>.</p>
+    </div>
     <div class="wrap">
       <div class="play">
-        <div class="gtop"><b>404: Swatch not found</b><span id="best"></span></div>
+        <div class="gtop"><b>Swatch not found</b><span id="best"></span></div>
         <div id="card" aria-live="polite"></div>
         <p class="ghint" id="hint"></p>
       </div>
@@ -72,10 +76,6 @@
     <span>tomaskristjansson.dk</span>
   </footer>
 
-<script>
-/* when GitHub Pages shows this page for a missing address, say so */
-if (!/\/404(\.html)?$/.test(location.pathname)) document.getElementById('lost').hidden = false;
-</script>
-<script src="/js/game.js?v=20261217235340"></script>
+<script src="/js/game.js?v=20261218134123"></script>
 </body>
 </html>

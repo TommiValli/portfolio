@@ -112,10 +112,10 @@ function set(html,cls=''){cancelAnimationFrame(timer);clearTimeout(timer);card.c
 /* ---------- screens ---------- */
 function intro(){
   const c={h:rnd(0,359),s:rnd(45,80),b:rnd(85,98)};paint(c);
-  set(`<div class="tl">Colour memory</div>
+  set(`<div class="tl">A colour memory game</div>
   <div class="hero"><p class="ttl"><span>404:</span> Swatch not found</p><p>A colour shows for five seconds. Rebuild it from memory with hue, saturation and brightness. Three rounds, ten points each.</p></div>
-  <button class="fab" id="go" aria-label="Start game">${I.arrow}</button>`);
-  hintEl.textContent='Press Enter or tap the arrow to start';
+  <button class="fab play" id="go">Play ${I.arrow}</button>`);
+  hintEl.textContent='Press Enter or tap Play to start';
   document.getElementById('go').onclick=start;
 }
 function start(){S={r:0,res:[],fam:deal()};next()}

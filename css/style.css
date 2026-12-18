@@ -138,7 +138,6 @@ ul { padding: 0; list-style: none; }
   height: 100%;
   background: var(--stock); color: var(--ink);
   border-radius: var(--corner) var(--corner) calc(var(--w) / 2) calc(var(--w) / 2);
-  box-shadow: 0 1px 1px rgba(20,20,20,.08), 0 14px 32px -12px rgba(20,20,20,.35);
   overflow: hidden;
 }
 .strip a:focus-visible { outline-offset: 3px; }
@@ -182,7 +181,6 @@ ul { padding: 0; list-style: none; }
 /* the back cover lies under the last project strip, so its text sits on its visible (right) side */
 .strip.cover:last-child .field { justify-items: end; text-align: right; }
 .strip.cover:last-child .label { align-items: flex-end; text-align: right; padding-right: 16px; }
-.status-dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #3ddc84; margin-right: .45em; vertical-align: .05em; }
 
 /* the rivet through every strip */
 .rivet {
@@ -192,7 +190,6 @@ ul { padding: 0; list-style: none; }
   border-radius: 50%;
   background: var(--rivet);
   border: 5px solid color-mix(in srgb, var(--rivet) 70%, #3a2a12);
-  box-shadow: 0 1px 2px rgba(0,0,0,.35);
   pointer-events: none;
 }
 
@@ -216,13 +213,12 @@ ul { padding: 0; list-style: none; }
   display: grid; grid-template-columns: clamp(260px, 26vw, 380px) minmax(0, 1fr);
   column-gap: clamp(40px, 6vw, 112px); row-gap: clamp(40px, 5vw, 72px);
   align-items: start;
-  padding-top: clamp(56px, 7vw, 112px); padding-bottom: clamp(56px, 7vw, 112px);
+  padding-top: clamp(96px, 12vw, 200px); padding-bottom: clamp(96px, 12vw, 200px);
 }
 .about .portrait {
   grid-column: 1;
   border-radius: var(--corner) var(--corner) 999px 999px;   /* a swatch strip with a photo on it */
   overflow: hidden; isolation: isolate;
-  box-shadow: 0 14px 32px -16px rgba(20,20,20,.35);
 }
 .about .portrait { aspect-ratio: 4 / 5; }
 /* the photo is zoomed 110% (by size, not transform) and clipped right on the image with the same corners,
@@ -276,8 +272,8 @@ ul { padding: 0; list-style: none; }
 
 /* "Taken apart": story and game side by side as one block in the middle of the page (game styles: css/game.css) */
 .taken {
-  margin: 0 var(--pad) clamp(48px, 6vw, 88px);
-  padding-top: clamp(28px, 4vw, 56px); border-top: 1px solid var(--line);
+  margin: 0 var(--pad) clamp(96px, 12vw, 200px);
+  padding-top: clamp(56px, 7vw, 112px); border-top: 1px solid var(--line);
   display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 520px); justify-content: center; gap: clamp(40px, 7vw, 120px); align-items: start;
 }
 .taken-head { position: sticky; top: 32px; }
@@ -334,7 +330,6 @@ ul { padding: 0; list-style: none; }
   background: var(--stock); color: var(--ink);
   border-radius: 4px 4px 32px 32px;
   overflow: hidden;
-  box-shadow: 0 1px 1px rgba(20,20,20,.06), 0 24px 48px -28px rgba(20,20,20,.4);
 }
 .case-strip .field { aspect-ratio: 16 / 7; flex: none; place-items: center; align-content: center; padding: 24px; }
 .case-strip .mark { font-size: clamp(3rem, 11vw, 9rem); }
@@ -386,7 +381,6 @@ ul { padding: 0; list-style: none; }
 .swatch {
   background: var(--stock); color: var(--ink);
   border-radius: 3px 3px 18px 18px; overflow: hidden;
-  box-shadow: 0 10px 24px -16px rgba(20,20,20,.35);
   font-size: var(--step--1);
 }
 .swatch .chip { aspect-ratio: 4 / 5; background: var(--c); }
@@ -459,7 +453,7 @@ ul { padding: 0; list-style: none; }
   .fan-track::-webkit-scrollbar { display: none; }
   .fan-track span { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
   /* the page takes the middle strip's colour, so give that strip a thin edge */
-  .strip.is-current:not(.cover) a { box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-ink) 22%, transparent), 0 18px 36px -14px rgba(0,0,0,.45); }
+  .strip.is-current:not(.cover) a { box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-ink) 22%, transparent); }
   .deck-hint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; z-index: 41; pointer-events: none; }
   .deck-hint .count { color: var(--fg); font-weight: 700; margin-right: .5em; }
 
@@ -489,7 +483,7 @@ ul { padding: 0; list-style: none; }
 
 /* Samey: walkable 3D booth under the case strip */
 .booth-3d { margin: clamp(64px, 8vw, 128px) var(--pad) 0; }
-.booth-3d iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px 4px 32px 32px; background: #c9ced5; box-shadow: 0 1px 1px rgba(20,20,20,.06), 0 24px 48px -28px rgba(20,20,20,.4); }
+.booth-3d iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px 4px 32px 32px; background: #c9ced5; }
 .booth-3d figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 12px; font-size: 14px; color: color-mix(in srgb, var(--ink) 68%, transparent); }
 @media (max-width: 760px) { .booth-3d iframe { aspect-ratio: 1 / 1; border-radius: 4px 4px 24px 24px; } }
 
