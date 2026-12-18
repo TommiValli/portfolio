@@ -2,6 +2,13 @@
   "profile": "https://letterboxd.com/TommiValli/",
   "films": [
     {
+      "title": "The Greatest Showman",
+      "year": "2017",
+      "stars": "",
+      "watched": "2026-12-17",
+      "link": "https://letterboxd.com/tommivalli/film/the-greatest-showman/"
+    },
+    {
       "title": "Saving Mr. Banks",
       "year": "2013",
       "stars": "",
@@ -21,14 +28,7 @@
       "stars": "",
       "watched": "2026-11-28",
       "link": "https://letterboxd.com/tommivalli/film/way-of-the-warrior-kid/"
-    },
-    {
-      "title": "Primetime",
-      "year": "2026",
-      "stars": "",
-      "watched": "2026-11-20",
-      "link": "https://letterboxd.com/tommivalli/film/primetime-2026/"
     }
   ],
-  "updated": "2026-12-16"
+  "updated": "2026-12-18"
 }
