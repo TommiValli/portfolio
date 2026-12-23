@@ -2,6 +2,13 @@
   "profile": "https://letterboxd.com/TommiValli/",
   "films": [
     {
+      "title": "Madden",
+      "year": "2026",
+      "stars": "",
+      "watched": "2026-12-22",
+      "link": "https://letterboxd.com/tommivalli/film/madden-2026/"
+    },
+    {
       "title": "The Greatest Showman",
       "year": "2017",
       "stars": "",
@@ -21,14 +28,7 @@
       "stars": "",
       "watched": "2026-12-13",
       "link": "https://letterboxd.com/tommivalli/film/you-can-see-everything/"
-    },
-    {
-      "title": "Way of the Warrior Kid",
-      "year": "2026",
-      "stars": "",
-      "watched": "2026-11-28",
-      "link": "https://letterboxd.com/tommivalli/film/way-of-the-warrior-kid/"
     }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-23"
 }
