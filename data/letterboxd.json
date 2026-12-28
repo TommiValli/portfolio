@@ -2,6 +2,13 @@
   "profile": "https://letterboxd.com/TommiValli/",
   "films": [
     {
+      "title": "The Get Out",
+      "year": "2026",
+      "stars": "",
+      "watched": "2026-12-28",
+      "link": "https://letterboxd.com/tommivalli/film/the-get-out-2026/"
+    },
+    {
       "title": "Ali G: Who Iz I?",
       "year": "2026",
       "stars": "",
@@ -21,14 +28,7 @@
       "stars": "",
       "watched": "2026-12-17",
       "link": "https://letterboxd.com/tommivalli/film/the-greatest-showman/"
-    },
-    {
-      "title": "Saving Mr. Banks",
-      "year": "2013",
-      "stars": "",
-      "watched": "2026-12-15",
-      "link": "https://letterboxd.com/tommivalli/film/saving-mr-banks/"
     }
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }
