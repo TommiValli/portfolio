@@ -2,6 +2,13 @@
   "profile": "https://letterboxd.com/TommiValli/",
   "films": [
     {
+      "title": "Dune: Part Three",
+      "year": "2026",
+      "stars": "★★★★",
+      "watched": "2026-12-30",
+      "link": "https://letterboxd.com/tommivalli/film/dune-part-three/"
+    },
+    {
       "title": "I Play Rocky",
       "year": "2026",
       "stars": "",
@@ -21,14 +28,7 @@
       "stars": "",
       "watched": "2026-12-26",
       "link": "https://letterboxd.com/tommivalli/film/ali-g-who-iz-i/"
-    },
-    {
-      "title": "Madden",
-      "year": "2026",
-      "stars": "",
-      "watched": "2026-12-22",
-      "link": "https://letterboxd.com/tommivalli/film/madden-2026/"
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-31"
 }
